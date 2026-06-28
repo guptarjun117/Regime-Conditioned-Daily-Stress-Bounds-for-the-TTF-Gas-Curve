@@ -1,0 +1,5 @@
+selection_basis,metric_used,metric_value,lookback_years,horizon_months,weighted_rank_score,final_rank,mean_breach_abs_error,total_breach_rate,mean_excess_breach_size,avg_stress_range_width,coverage_ratio
+Best by mean_breach_abs_error,mean_breach_abs_error,0.0,4,3,14.625,1,0.0,0.0,0.0,0.6996616968777791,1.0
+Best by total_breach_rate,total_breach_rate,0.0,4,3,14.625,1,0.0,0.0,0.0,0.6996616968777791,1.0
+Best by mean_excess_breach_size,mean_excess_breach_size,0.0,4,3,14.625,1,0.0,0.0,0.0,0.6996616968777791,1.0
+Best by weighted_rank_score,weighted_rank_score,14.625,4,3,14.625,1,0.0,0.0,0.0,0.6996616968777791,1.0

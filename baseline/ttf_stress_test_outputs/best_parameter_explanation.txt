@@ -1,0 +1,119 @@
+TTF seasonal stress-test backtest explanation
+
+    Data and cleaning
+    - Raw rows loaded: 22,900
+    - Clean price rows after dropping bad dates/symbols and missing/non-positive closes: 18,041
+    - Valid return rows: 18,029
+    - Date coverage after cleaning: 2018-12-27 to 2026-05-26
+    - Symbol count: 12
+
+    What the model is doing
+    For each valid test-period date-symbol return, the model estimates an upside stress
+    return and a downside stress return from historical same-symbol daily returns. The
+    upside estimate is the maximum historical return in the seasonal windows; the
+    downside estimate is the minimum historical return in those windows.
+
+    No-lookahead construction
+    For a test date, the model anchors windows in the previous calendar years only.
+    For each historical anchor year, horizon_months means plus/minus N months around
+    the same calendar month/day. Every candidate historical return is then filtered
+    to date < current test date. The output includes min_history_date_used and
+    max_history_date_used, and the script asserts that no valid row uses current or
+    future data.
+
+    Why lookback_years matters
+    More lookback years usually add more regimes and observations, which can reduce
+    noisy stress estimates. Too much lookback can also include stale regimes that are
+    less relevant to current TTF dynamics.
+
+    Why horizon_months matters
+    A narrow horizon keeps the estimate seasonally tight, while a wider horizon gives
+    more observations and may capture nearby seasonal volatility. Very wide horizons
+    can become less seasonal and can create overly conservative bounds.
+
+    Why breach absolute error matters
+    Breach absolute error measures how badly the stress estimate failed when the
+    actual return exceeded the estimated bounds. This is more informative than a
+    simple hit/miss flag because it penalizes large misses.
+
+    Why breach rate alone is insufficient
+    A parameter can reduce breaches by making the stress range very wide. That may
+    look reliable but be too conservative for a useful daily PnL stress estimate.
+
+    Why stress range width matters
+    The stress range width is estimated_max_return - estimated_min_return. It is a
+    usefulness penalty: tighter bounds are preferred when breach performance is
+    comparable, because they avoid choosing an overly blunt stress model.
+
+    Selected best parameter combination
+    - lookback_years: 4
+    - horizon_months: 3
+    - weighted_rank_score: 14.6250
+    - final_rank: 1
+    - mean_breach_abs_error: 0.000000
+    - total_breach_rate: 0.0000%
+    - mean_excess_breach_size: 0.000000
+    - avg_stress_range_width: 0.699662
+    - coverage_ratio: 100.0000%
+
+    The selected combination is best because it has the lowest balanced weighted rank
+    score across breach error, breach rate, excess breach size, and stress range width.
+    The heatmaps and trade-off scatter plots in ttf_stress_test_outputs\charts show whether
+    that choice is driven by one metric or by a balanced trade-off.
+
+    Alternative winners
+                    selection_basis             metric_used  metric_value  lookback_years  horizon_months  weighted_rank_score  final_rank  mean_breach_abs_error  total_breach_rate  mean_excess_breach_size  avg_stress_range_width  coverage_ratio
+  Best by mean_breach_abs_error   mean_breach_abs_error         0.000               4               3               14.625           1                    0.0                0.0                      0.0                0.699662             1.0
+      Best by total_breach_rate       total_breach_rate         0.000               4               3               14.625           1                    0.0                0.0                      0.0                0.699662             1.0
+Best by mean_excess_breach_size mean_excess_breach_size         0.000               4               3               14.625           1                    0.0                0.0                      0.0                0.699662             1.0
+    Best by weighted_rank_score     weighted_rank_score        14.625               4               3               14.625           1                    0.0                0.0                      0.0                0.699662             1.0
+
+    Robustness across symbols
+    For the selected combination, the highest symbol-level mean_breach_abs_error is
+    0.000000 on TFM.c.0.
+    The highest symbol-level total_breach_rate is 0.0000%
+    on TFM.c.0. Use charts 12 and 13 to inspect whether any tenor
+    bucket is materially less stable than the rest.
+
+    Robustness across months
+    For the selected combination, the highest monthly mean_breach_abs_error is
+    0.000000 in 2025-01.
+    The highest monthly total_breach_rate is 0.0000%
+    in 2025-01. Use charts 14 and 15 to inspect seasonal
+    weak spots.
+
+    Limitations
+    This is a historical extrema model, so it can miss stress events outside the
+    historical seasonal sample. It treats nearby symbols independently and does not
+    model cross-tenor portfolio correlation, liquidity, intraday moves, or structural
+    regime changes. Missing close prices are not filled; returns are calculated from
+    the previous available close for the same symbol.
+
+    Possible improvements
+    Add portfolio weights and correlation-aware aggregation, test quantile-based
+    bounds alongside min/max extrema, add volatility-regime conditioning, use rolling
+    model-selection windows, and compare against parametric or filtered historical
+    simulation methods.
+
+    Metric summary
+                              metric                                                                              meaning
+           mean_breach_abs_error      Average miss size per valid observation, counting zero when there is no breach.
+  mean_positive_breach_abs_error                        Positive-side breach error divided by all valid observations.
+  mean_negative_breach_abs_error                        Negative-side breach error divided by all valid observations.
+           positive_breach_count                                Count of positive returns above estimated_max_return.
+           negative_breach_count                                Count of negative returns below estimated_min_return.
+              total_breach_count                                                 Positive plus negative breach count.
+            positive_breach_rate                           Positive breaches divided by positive-return observations.
+            negative_breach_rate                           Negative breaches divided by negative-return observations.
+               total_breach_rate                                    Total breaches divided by all valid observations.
+                  coverage_ratio Share of actual returns lying between estimated_min_return and estimated_max_return.
+          avg_stress_range_width                       Mean width of estimated_max_return minus estimated_min_return.
+       median_stress_range_width                                                           Median stress range width.
+          p95_stress_range_width                                                  95th percentile stress range width.
+         mean_excess_breach_size                                  Average total breach error conditional on a breach.
+positive_mean_excess_breach_size                        Average positive breach error conditional on positive breach.
+negative_mean_excess_breach_size                        Average negative breach error conditional on negative breach.
+           worst_positive_breach                                              Largest positive breach absolute error.
+           worst_negative_breach                                              Largest negative breach absolute error.
+              worst_total_breach                                        Largest breach absolute error on either side.
+             weighted_rank_score                                       Weighted sum of metric ranks; lower is better.

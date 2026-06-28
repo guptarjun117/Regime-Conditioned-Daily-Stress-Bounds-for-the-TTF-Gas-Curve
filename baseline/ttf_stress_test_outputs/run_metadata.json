@@ -1,0 +1,35 @@
+{
+  "input_csv": "ttf_forward_curve_with_dates.csv",
+  "output_dir": "ttf_stress_test_outputs",
+  "backtest_start": "2025-01-01",
+  "backtest_end": "2026-05-26",
+  "lookback_years_grid": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "horizon_months_grid": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "min_history_obs": 30,
+  "selection_weights": {
+    "mean_breach_abs_error": 0.4,
+    "total_breach_rate": 0.25,
+    "mean_excess_breach_size": 0.2,
+    "avg_stress_range_width": 0.15
+  },
+  "no_lookahead_rule": "All historical returns must have date < current test date."
+}

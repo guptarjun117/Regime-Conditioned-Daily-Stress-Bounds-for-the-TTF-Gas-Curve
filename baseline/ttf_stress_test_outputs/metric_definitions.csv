@@ -1,0 +1,21 @@
+metric,meaning
+mean_breach_abs_error,"Average miss size per valid observation, counting zero when there is no breach."
+mean_positive_breach_abs_error,Positive-side breach error divided by all valid observations.
+mean_negative_breach_abs_error,Negative-side breach error divided by all valid observations.
+positive_breach_count,Count of positive returns above estimated_max_return.
+negative_breach_count,Count of negative returns below estimated_min_return.
+total_breach_count,Positive plus negative breach count.
+positive_breach_rate,Positive breaches divided by positive-return observations.
+negative_breach_rate,Negative breaches divided by negative-return observations.
+total_breach_rate,Total breaches divided by all valid observations.
+coverage_ratio,Share of actual returns lying between estimated_min_return and estimated_max_return.
+avg_stress_range_width,Mean width of estimated_max_return minus estimated_min_return.
+median_stress_range_width,Median stress range width.
+p95_stress_range_width,95th percentile stress range width.
+mean_excess_breach_size,Average total breach error conditional on a breach.
+positive_mean_excess_breach_size,Average positive breach error conditional on positive breach.
+negative_mean_excess_breach_size,Average negative breach error conditional on negative breach.
+worst_positive_breach,Largest positive breach absolute error.
+worst_negative_breach,Largest negative breach absolute error.
+worst_total_breach,Largest breach absolute error on either side.
+weighted_rank_score,Weighted sum of metric ranks; lower is better.

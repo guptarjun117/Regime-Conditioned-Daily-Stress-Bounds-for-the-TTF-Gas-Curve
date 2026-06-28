@@ -1,0 +1,16 @@
+# ---- Dashboard (Streamlit app + PDF/HTML report) ----
+streamlit>=1.40
+plotly>=5.22
+reportlab>=4.0
+
+# ---- Core data / charts (used by every component) ----
+pandas>=2.2
+numpy>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+openpyxl>=3.1
+python-dateutil>=2.9
+
+# ---- Regime notebooks (QuantCube API + Jupyter) ----
+requests>=2.31
+jupyter>=1.0

@@ -1,0 +1,2 @@
+raw_rows,clean_price_rows,return_rows,dropped_bad_date_or_symbol,dropped_missing_or_nonpositive_close,duplicate_date_symbol_rows,date_min,date_max,symbol_count
+22900,18041,18029,0,4859,0,2018-12-27,2026-05-26,12

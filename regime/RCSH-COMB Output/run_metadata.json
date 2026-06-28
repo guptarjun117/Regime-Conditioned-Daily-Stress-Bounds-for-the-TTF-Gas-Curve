@@ -1,0 +1,71 @@
+{
+  "model": "RCSH-COMB",
+  "run_date": "2026-06-10",
+  "backtest_start": "2025-01-01",
+  "backtest_end": "2026-05-26",
+  "grid_combos": 60,
+  "per_symbol_selection": true,
+  "signals": {
+    "s1": "QC LNG bilateral EU (fundamental)",
+    "s2": "QC GPR RU+QA+NO (fundamental)",
+    "s3": "ERA5 EU demand (fundamental)",
+    "s4": "TTF EWMA realized vol (market-derived)",
+    "s5": "EUA carbon momentum (market price)",
+    "s6": "Brent momentum (market price)"
+  },
+  "regime_thresholds": {
+    "calm": "score <= 1",
+    "neutral": "score 2-4",
+    "stressed": "score >= 5"
+  },
+  "best_params": {
+    "TFM.c.0": {
+      "lookback": 4,
+      "horizon": 2
+    },
+    "TFM.c.1": {
+      "lookback": 4,
+      "horizon": 2
+    },
+    "TFM.c.2": {
+      "lookback": 4,
+      "horizon": 1
+    },
+    "TFM.c.3": {
+      "lookback": 4,
+      "horizon": 1
+    },
+    "TFM.c.4": {
+      "lookback": 4,
+      "horizon": 3
+    },
+    "TFM.c.5": {
+      "lookback": 4,
+      "horizon": 3
+    },
+    "TFM.c.6": {
+      "lookback": 4,
+      "horizon": 1
+    },
+    "TFM.c.7": {
+      "lookback": 4,
+      "horizon": 2
+    },
+    "TFM.c.8": {
+      "lookback": 4,
+      "horizon": 3
+    },
+    "TFM.c.9": {
+      "lookback": 4,
+      "horizon": 2
+    },
+    "TFM.c.10": {
+      "lookback": 4,
+      "horizon": 2
+    },
+    "TFM.c.11": {
+      "lookback": 5,
+      "horizon": 2
+    }
+  }
+}
